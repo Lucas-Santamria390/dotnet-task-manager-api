@@ -1,0 +1,23 @@
+# Local development compose for dotnet-task-manager-api.
+# The database lives in a named volume so the data survives container restarts.
+# To override the JWT key, create a .env file next to this compose file with:
+#   JWT__KEY=your-long-random-secret-at-least-32-bytes
+# The default below is for local dev only and must not be used in production.
+
+services:
+  api:
+    build: .
+    image: dotnet-task-manager-api:local
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Data Source=/data/tasks.db
+      Jwt__Key: ${JWT__KEY:-dev-compose-only-change-me-32-bytes-min}
+    volumes:
+      - taskmanager-data:/data
+    restart: unless-stopped
+
+volumes:
+  taskmanager-data:

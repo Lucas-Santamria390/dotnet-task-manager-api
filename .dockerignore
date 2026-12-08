@@ -1,0 +1,14 @@
+**/bin
+**/obj
+**/TestResults
+.git
+.github
+.vs
+tests
+data
+*.db
+*.db-shm
+*.db-wal
+.env
+README.md
+LICENSE

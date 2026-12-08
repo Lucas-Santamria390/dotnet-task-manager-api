@@ -1,0 +1,65 @@
+@baseUrl = http://localhost:5080
+
+### Register a new user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "lucas@example.com",
+  "password": "Sup3rSecret!",
+  "displayName": "Lucas"
+}
+
+### Login and capture the token into @token
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "lucas@example.com",
+  "password": "Sup3rSecret!"
+}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Create a task
+# @name createTask
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Prepare for the technical interview",
+  "description": "Review EF Core, minimal APIs and tests",
+  "priority": "High"
+}
+
+### List tasks with filters and pagination
+GET {{baseUrl}}/api/tasks?status=Pending&priority=High&search=interview&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Get one task
+GET {{baseUrl}}/api/tasks/{{createTask.response.body.id}}
+Authorization: Bearer {{token}}
+
+### Update a task
+PUT {{baseUrl}}/api/tasks/{{createTask.response.body.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Prepare for the technical interview",
+  "description": "Review EF Core, minimal APIs, tests and Docker",
+  "status": "InProgress",
+  "priority": "High"
+}
+
+### Mark a task as completed
+PATCH {{baseUrl}}/api/tasks/{{createTask.response.body.id}}/complete
+Authorization: Bearer {{token}}
+
+### Delete a task
+DELETE {{baseUrl}}/api/tasks/{{createTask.response.body.id}}
+Authorization: Bearer {{token}}
+
+### Health check
+GET {{baseUrl}}/health
